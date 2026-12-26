@@ -1,0 +1,7 @@
+{% for post in posts %}
+<article>
+  <h2>{{ post.title }}</h2>
+  <p>By {{ post.author.username }}</p>
+  <p>{{ post.tags.count }} tags</p>
+</article>
+{% endfor %}

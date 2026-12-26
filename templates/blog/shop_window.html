@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>For sale</h1>
+<ul>
+  {% for post in posts %}
+    <li>{{ post.title }} by {{ post.author.username }}, bought by {{ post.buyer_count }} readers</li>
+  {% endfor %}
+</ul>
+{% endblock %}

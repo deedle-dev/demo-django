@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post" action="{% url 'feedback-report' %}">
+  {% csrf_token %}
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="{% url 'feedback-report' %}" enctype="multipart/form-data">
+  {% csrf_token %}
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="/blog/feedback/report">
+  {% csrf_token %}
+  <textarea name="details"></textarea>
+  <button type="submit">Send</button>
+</form>
+{% endblock %}

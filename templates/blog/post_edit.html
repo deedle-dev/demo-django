@@ -1,0 +1,24 @@
+{% extends "bsae.html" %}
+{% load blog_tgas %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<a href="{% url 'post-detial' post.pk %}">Back to the post</a>
+<a href="{{ post.links.0 }}">The first link</a>
+
+<form method="post" action="{% url 'post-delete' post.pk %}">
+  <input name="title" value={{ post.title }}>
+  <button onclick="confirmDelete('{{ post.title }}')">Delete</button>
+</form>
+
+<div class="body">{{ post.body|safe }}</div>
+{% autoescape off %}
+  <div class="summary">{{ post.title }}</div>
+{% endautoescape %}
+
+<script>
+  var author = {{ post.author.username }};
+  var title = "{{ post.title }}";
+  document.getElementById("note").innerHTML = "{{ post.body|escapejs }}";
+</script>
+{% endblock %}

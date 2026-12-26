@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Add a note. -->
+<form hx-post="{% url 'feedback-add-note' %}">{% csrf_token %}
+  <textarea name="text"></textarea>
+  <button>Add</button>
+</form>
+<form hx-post="{% url 'feedback-save-note' %}">{% csrf_token %}
+  <textarea name="text"></textarea>
+  <button>Add</button>
+</form>
+
+<!-- The latest notes. -->
+<ul id="latest"></ul>
+<button hx-get="{% url 'feedback-latest-notes' %}" hx-target="#latest">Show the latest</button>
+<button hx-get="{% url 'feedback-latest-note-rows' %}" hx-target="#latest">Show the latest</button>
+
+<span id="count"></span>
+<script>
+  // The note count.
+  fetch("{% url 'feedback-note-count' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
+  fetch("{% url 'feedback-note-count-json' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
+
+  fetch("{% url 'feedback-note-count-json' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.cuont; });
+</script>
+
+<!-- Edit a note. -->
+<form hx-put="{% url 'feedback-edit-note' 1 %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <textarea name="text"></textarea>
+  <button>Save</button>
+</form>
+<form hx-put="{% url 'feedback-update-note' 1 %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <textarea name="text"></textarea>
+  <button>Save</button>
+</form>
+{% endblock %}

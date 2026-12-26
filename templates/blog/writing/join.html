@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.username }}
+  {{ form.emial }}
+  {{ form.password }}
+  {{ form.password_again }}
+  <button type="submit">Join</button>
+</form>
+{% endblock %}

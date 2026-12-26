@@ -1,0 +1,6 @@
+django>=6.1,<6.2
+djangorestframework
+bleach
+pyyaml
+requests
+psycopg[binary]

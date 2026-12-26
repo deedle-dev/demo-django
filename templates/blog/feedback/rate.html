@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post" action="{% url 'feedback-ratings' %}">
+  {% csrf_token %}
+  <input type="number" name="stars">
+  <button type="submit">Rate</button>
+</form>
+
+<form method="post" action="{% url 'feedback-rate' %}">
+  {% csrf_token %}
+  <input type="number" name="stars">
+  <button type="submit">Rate</button>
+</form>
+{% endblock %}

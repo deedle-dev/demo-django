@@ -1,0 +1,7 @@
+<ul>
+  {% for post in posts %}
+  {% if post.price > 0 %}
+  <li>{{ post.title }}</li>
+  {% endif %}
+  {% endfor %}
+</ul>

@@ -1,0 +1,9 @@
+<ul>
+  {% for post in posts %}
+  <li>{{ post.title }}</li>
+  {% endfor %}
+</ul>
+{% if posts %}
+<p><a href="{% url 'post-detail' posts.0.pk %}">Read the newest</a></p>
+<p><a href="{% url 'post-edit' %}">Edit it</a></p>
+{% endif %}

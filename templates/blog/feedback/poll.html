@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button hx-post="{% url 'feedback-vote' %}" hx-vals='{"choice": "yes"}'>Yes</button>
+<button hx-post="{% url 'feedback-cast-vote' %}" hx-vals='{"choice": "no"}' hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>No</button>
+<script>
+  // Send a vote.
+  fetch("{% url 'feedback-vote' %}", {method: "POST", headers: {"X-CSRF-Token": "{{ csrf_token }}"}, body: new URLSearchParams({choice: "maybe"})});
+  fetch("{% url 'feedback-cast-vote' %}", {method: "POST", headers: {"X-CSRFToken": "{{ csrf_token }}"}, body: new URLSearchParams({choice: "maybe"})});
+</script>
+{% endblock %}

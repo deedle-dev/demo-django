@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button class="bookmark" data-url="{% url 'feedback-bookmark' post_id %}">Bookmark</button>
+<ul id="saved" data-list-url="/blog/feedback/svaed/"></ul>
+<script>
+  document.querySelectorAll(".bookmark").forEach((button) => {
+    button.addEventListener("click", () => {
+      fetch(button.dataset.url, {method: "DELETE", headers: {"X-CSRFToken": "{{ csrf_token }}"}});
+    });
+  });
+</script>
+<button onclick="unsave('/blog/feedback/1/bookmrak/')">Remove</button>
+<script>
+  function unsave(url) {
+    fetch(url, {method: "POST", headers: {"X-CSRFToken": "{{ csrf_token }}"}});
+  }
+</script>
+{% endblock %}
