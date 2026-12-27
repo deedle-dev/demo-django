@@ -1,5 +1,5 @@
 {% extends "bsae.html" %}
-{% load blog_tgas %}
+{% load blog_tags %}
 
 {% block content %}
 <h1>{{ post.title }}</h1>
@@ -7,7 +7,8 @@
 <a href="{{ post.links.0 }}">The first link</a>
 
 <form method="post" action="{% url 'post-delete' post.pk %}">
-  <input name="title" value={{ post.title }}>
+  {% csrf_token %}
+  <input name="title" value="{{ post.title }}">
   <button onclick="confirmDelete('{{ post.title }}')">Delete</button>
 </form>
 

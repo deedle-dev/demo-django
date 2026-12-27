@@ -4,7 +4,10 @@ from django.http import JsonResponse
 
 
 def word_count(request):
-    sent = json.loads(request.body)
+    try:
+        sent = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({"error": "Send the body as JSON."}, status=400)
     return JsonResponse({"words": len(str(sent.get("text", "")).split())})
 
 

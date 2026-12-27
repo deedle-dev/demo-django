@@ -48,8 +48,8 @@ def named_file(request, name):
 def find_posts(request):
     # Search the post titles.
     term = request.GET.get("q", "")
-    query = "SELECT * FROM blog_post WHERE title LIKE '%" + term + "%'"
-    titles = [post.title for post in Post.objects.raw(query)]
+    query = "SELECT * FROM blog_post WHERE title LIKE %s"
+    titles = [post.title for post in Post.objects.raw(query, (f"%{term}%",))]
     return HttpResponse(", ".join(titles))
 
 

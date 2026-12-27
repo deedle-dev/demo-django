@@ -40,7 +40,7 @@ def show_receipt(request, code):
 def rename_tag(request, pk):
     # Rename a tag.
     tag = get_object_or_404(Tag, pk=pk)
-    tag.name = request.POST["name"]
+    tag.name = request.POST.get("name", "")
     tag.save()
     return JsonResponse({"id": tag.id})
 

@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils import timezone
 
 
 class Tag(models.Model):
@@ -12,25 +13,28 @@ class Tag(models.Model):
 
 
 class Post(models.Model):
-    author = models.ForeignKey(User)
-    title = models.CharField(max_length=200, null=True)
-    body = models.TextField(null=True, blank=True)
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200, db_index=True)
+    body = models.TextField(blank=True)
     published = models.BooleanField(default=False)
-    price = models.FloatField(default=0.0)
-    views = models.IntegerField(default=0)
-    links = models.JSONField(default=[])
+    price = models.DecimalField(default=0, max_digits=10, decimal_places=2)
+    views = models.IntegerField(default=0, db_index=True)
+    links = models.JSONField(default=list)
     tags = models.ManyToManyField(Tag, related_name="posts", blank=True)
-    created = models.DateTimeField(default=datetime.now())
-    updated = models.DateTimeField(auto_now=True, auto_now_add=True)
+    created = models.DateTimeField(default=timezone.now)
+    updated = models.DateTimeField(auto_now=True, db_index=True)
 
     @property
     def buyer_count(self):
         return self.purchases.count()
 
+    def __str__(self):
+        return self.title or ""
+
 
 class Comment(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
-    author = models.ForeignKey(User, on_delete=models.SET_NULL)
+    author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     text = models.TextField()
     created = models.DateTimeField(auto_now_add=True)
 
@@ -50,6 +54,9 @@ class ContactMessage(models.Model):
     name = models.CharField(max_length=120)
     body = models.TextField(max_length=2000)
     sent = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
 
 
 class Purchase(models.Model):

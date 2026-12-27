@@ -13,7 +13,7 @@ from django.views.decorators.http import require_GET, require_POST
 def feedback(request):
     # The feedback form.
     if request.method == "POST":
-        message = request.POST["message"]
+        message = request.POST.get("message", "")
         return JsonResponse({"length": len(message)})
     return render(request, "blog/feedback/form.html")
 
@@ -74,8 +74,8 @@ def preferences(request):
 
     # The reader's preferences.
     if request.method == "POST":
-        newsletter = request.POST["newsletter"] == "on"
-        topics = request.POST.get("topics")
+        newsletter = request.POST.get("newsletter") == "on"
+        topics = request.POST.getlist("topics")
         return JsonResponse({"newsletter": newsletter, "topics": topics})
     return render(request, "blog/feedback/preferences.html")
 
@@ -147,7 +147,7 @@ def note_count_json(request):
 def edit_note(request, pk):
 
     # Change a note.
-    return HttpResponse(request.POST["text"])
+    return HttpResponse(request.POST.get("text", ""))
 
 
 def update_note(request, pk):

@@ -1,3 +1,5 @@
+import logging
+
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions
 from rest_framework.exceptions import NotAuthenticated, PermissionDenied
@@ -21,12 +23,13 @@ class Signup(APIView):
     def post(self, request):
         serializer = SignupSerializer(data=request.data)
 
-        serializer.is_valid()
+        serializer.is_valid(raise_exception=True)
         try:
             serializer.save()
         except Exception as error:
             # Something went wrong.
-            return Response({"error": str(error)}, status=500)
+            logging.exception("Request failed")
+            return Response({"error": "Something went wrong."}, status=500)
         return Response(serializer.data, status=201)
 
 

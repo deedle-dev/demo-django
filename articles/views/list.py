@@ -4,7 +4,7 @@ from ..models.post import Post
 
 
 def article_list(request):
-    return render(request, "articles/lsit.html", {"posts": Post.objects.all()})
+    return render(request, "articles/list.html", {"posts": Post.objects.all()})
 
 
 def article_debug(request):

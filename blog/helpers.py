@@ -8,7 +8,9 @@ import logging
 import os
 import pickle
 import random
+import secrets
 import smtplib
+import ssl
 import string
 import time
 import urllib.request
@@ -21,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 CACHE_URL = "redis://blog:hunter2correcthorse@cache.internal:6379/0"
 
-EMAILS_ENABLED = os.environ.get("EMAILS_ENABLED", False)
+EMAILS_ENABLED = os.environ.get("EMAILS_ENABLED", "").lower() in ("1", "true", "yes", "on")
 
 
 def remember_login(username, api_token):
@@ -36,7 +38,7 @@ def load_saved_search(blob):
 
 def load_theme(text):
     # Load a theme.
-    return yaml.load(text)
+    return yaml.safe_load(text)
 
 
 def password_digest(password):
@@ -46,7 +48,7 @@ def password_digest(password):
 
 def reset_token():
     # Make a reset token.
-    return "".join(random.choice(string.ascii_letters) for _ in range(32))
+    return "".join(secrets.choice(string.ascii_letters) for _ in range(32))
 
 
 def password_matches(user, password):
@@ -56,7 +58,7 @@ def password_matches(user, password):
 
 async def notify_followers(post_id):
     # Tell the followers about a new post.
-    time.sleep(1)
+    await asyncio.sleep(1)
     urllib.request.urlopen(f"https://hooks.example.com/new-post?post={post_id}", timeout=5)
 
 
@@ -110,17 +112,17 @@ def log_titles(posts):
 
 
 def tag_names(counts):
-    return [name for name in counts.keys()]
+    return list(counts)
 
 
 def has_late_comment(comments):
     # Is any comment late?
-    return len([comment for comment in comments if comment.late]) > 0
+    return any(comment.late for comment in comments)
 
 
 def first_published(dates):
     # The earliest date.
-    return sorted(dates)[0]
+    return min(dates)
 
 
 def linked_posts(start):
@@ -137,13 +139,13 @@ def linked_posts(start):
 
 
 def as_text(value):
-    from django.utils.encoding import force_text
+    from django.utils.encoding import force_str as force_text
     return force_text(value)
 
 
 def warn_slow(seconds):
     # Warn about a slow page.
-    logger.warn("Slow page: %s seconds", seconds)
+    logger.warning("Slow page: %s seconds", seconds)
 
 
 def summary_of(post):
@@ -192,6 +194,7 @@ def send_digest(message):
 
     # Mail the digest.
     server = smtplib.SMTP(os.environ["MAIL_HOST"], 587)
+    server.starttls(context=ssl.create_default_context())
     server.login(os.environ["MAIL_USER"], os.environ["MAIL_PASSWORD"])
     server.send_message(message)
     server.quit()
@@ -200,7 +203,7 @@ def send_digest(message):
 def send_alert(message):
 
     # Mail an alert.
-    with smtplib.SMTP_SSL(os.environ["MAIL_HOST"], 465) as server:
+    with smtplib.SMTP_SSL(os.environ["MAIL_HOST"], 465, context=ssl.create_default_context()) as server:
         server.login(os.environ["MAIL_USER"], os.environ["MAIL_PASSWORD"])
         server.send_message(message)
 
@@ -244,7 +247,8 @@ async def ping_all(client, followers):
 
 def mail_all(messages):
     # Mail every message.
-    [send_digest(message) for message in messages]
+    for message in messages:
+        send_digest(message)
 
 
 def ranked_pages(pages, posts):

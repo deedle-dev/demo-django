@@ -7,5 +7,5 @@ def tags_with_no_post():
     # The tags no post is titled after, for the editors' list of what to
     # write next.
     with connection.cursor() as cursor:
-        cursor.execute("SELECT name FROM blog_tag WHERE name NOT IN (SELECT title FROM blog_post)")
+        cursor.execute("SELECT name FROM blog_tag WHERE NOT EXISTS(SELECT 1 FROM blog_post WHERE blog_post.title = blog_tag.name)")
         return [row[0] for row in cursor.fetchall()]

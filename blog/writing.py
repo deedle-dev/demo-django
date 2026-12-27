@@ -38,7 +38,7 @@ def signup(request):
 def attach(request, pk):
     # Attach a file to a post.
     post = get_object_or_404(Post, pk=pk, author=request.user)
-    form = AttachmentForm(request.POST)
+    form = AttachmentForm(request.POST, request.FILES)
     if request.method == "POST" and form.is_valid():
         attachment = form.save(commit=False)
         attachment.post = post
@@ -65,7 +65,7 @@ def join(request):
     # is sent on to the posts.
     form = JoinForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        request.session["name"] = form.cleaned_data["usrname"]
+        request.session["name"] = form.cleaned_data["username"]
         return redirect("post-list")
     return render(request, "blog/writing/join.html", {"form": form})
 
@@ -86,5 +86,6 @@ def new_draft(request):
         draft.author = request.user
         draft.published = False
         draft.save()
+        form.save_m2m()
         return redirect("post-detail", pk=draft.pk)
     return render(request, "blog/writing/post.html", {"form": form})

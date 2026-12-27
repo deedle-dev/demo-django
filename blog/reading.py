@@ -19,7 +19,7 @@ def buy(request, pk):
 
 
 def tagged(request):
-    posts = Post.objects.filter(published=True).select_related("tags")
+    posts = Post.objects.filter(published=True).prefetch_related("tags")
     return JsonResponse({"titles": [post.title for post in posts]})
 
 

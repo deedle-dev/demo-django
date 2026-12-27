@@ -107,9 +107,7 @@ def purge_drafts(request):
 
 def in_any_group(*names):
     def test(user):
-        wanted = []
-        for name in names:
-            wanted.append(name.lower())
+        wanted = [name.lower() for name in names]
         return user.is_authenticated and user.groups.filter(name__in=wanted).exists()
 
     return user_passes_test(test)

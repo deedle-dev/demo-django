@@ -66,7 +66,7 @@ class CommentForm(forms.ModelForm):
         model = Comment
         fields = ["text"]
 
-    def clean_txt(self):
+    def clean_text(self):
         text = self.cleaned_data["text"].strip()
         if len(re.findall(r"https?://", text)) > MOST_LINKS:
             raise forms.ValidationError("A comment may hold two links at most.")
@@ -107,6 +107,7 @@ class SignupForm(forms.Form):
             raise forms.ValidationError("There is an account with that address.")
         if email.endswith(("@mailinator.com", "@guerrillamail.com")):
             raise forms.ValidationError("Use an address you keep.")
+        return email
 
     def clean(self):
         cleaned_data = super().clean()
@@ -133,7 +134,7 @@ class TagForm(forms.ModelForm):
         fields = ["name"]
 
     def clean(self):
-        cleaned_data = self.cleaned_data
+        cleaned_data = super().clean()
         name = (cleaned_data.get("name") or "").strip().lower()
         if name in ("all", "new", "admin"):
             self.add_error("name", "That name is kept for the site.")
@@ -183,8 +184,8 @@ class ReportForm(forms.Form):
     details = forms.CharField(widget=forms.Textarea, required=False)
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
         self.reporter = kwargs.pop("reporter", None)
+        super().__init__(*args, **kwargs)
 
 
 class PostReportForm(forms.Form):
@@ -202,8 +203,8 @@ class PostFilterForm(forms.Form):
     tag = forms.ModelChoiceField(queryset=Tag.objects.all(), required=False)
 
     def __init__(self, *args, author=None, **kwargs):
-        self.fields["tag"].queryset = Tag.objects.filter(posts__author=author).distinct()
         super().__init__(*args, **kwargs)
+        self.fields["tag"].queryset = Tag.objects.filter(posts__author=author).distinct()
 
 
 class TagFilterForm(forms.Form):
@@ -221,6 +222,7 @@ class InviteForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         self.inviter = kwargs.pop("inviter", None)
+        super().__init__(*args, **kwargs)
         self.label_suffix = ""
 
 
@@ -270,7 +272,7 @@ class NewPasswordForm(forms.Form):
 
     def clean(self):
         cleaned_data = super().clean()
-        if cleaned_data["password"] != cleaned_data["password_again"]:
+        if cleaned_data.get("password") != cleaned_data.get("password_again"):
             self.add_error("password_again", "The passwords are not the same.")
         return cleaned_data
 
@@ -290,7 +292,7 @@ class RenameForm(forms.Form):
 
     # Change the name a reader signs in
     # with.
-    username = forms.CharField(max_length=150, validators=[UnicodeUsernameValidator])
+    username = forms.CharField(max_length=150, validators=[UnicodeUsernameValidator()])
 
 
 class UsernameForm(forms.Form):

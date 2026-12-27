@@ -27,6 +27,7 @@ def archive(request):
 
 
 @login_required
+@transaction.atomic
 def publish(request, pk):
 
     # Publish the post.

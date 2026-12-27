@@ -13,7 +13,7 @@ def popular_posts():
 
 
 def has_drafts():
-    return Post.objects.filter(published=False).count() > 0
+    return Post.objects.filter(published=False).exists()
 
 
 def publish_drafts():
