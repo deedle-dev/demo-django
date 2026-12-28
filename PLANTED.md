@@ -288,6 +288,7 @@ saved, and in code Django never runs.
 | `blog/reading.py` | `buy` finds or makes a purchase by buyer and post, which nothing keeps unique, so two clicks at once make two | MOD031 |
 | `blog/reading.py` | `tagged` asks `select_related()` for the tags, a relation to many rows, so the page fails | QRY175 |
 | `blog/reading.py` | `find_by_fields` hands every key of the query string to `filter()` as its lookups | SEC097 |
+| `blog/profiles.py` | `update_profile` sets every field the JSON body names on the account, through a copy, and `enumerate_records` and `set_obj_attr` in `blog/records.py`, so a reader can send `is_superuser` | SEC091 |
 | `blog/writing.py` | `new_draft` saves the form with `commit=False` and never calls `save_m2m()`, so the tags chosen are lost | QRY171 |
 | `blog/signals.py` | `note_published` is in a module nothing imports, so it never runs | MOD033 |
 | `blog/management/clear_drafts.py` | The command is not in `management/commands/`, so `manage.py` never finds it | STR080 |
@@ -295,6 +296,8 @@ saved, and in code Django never runs.
 `filter_posts` keeps the keys to the fields a reader may find
 posts by. `new_post` calls `save_m2m()` after it saves the post.
 `storefront` joins the author, a foreign key, with `select_related()`.
+`save_profile`, in `blog/profiles.py`, sets only the two names in
+`EDITABLE`.
 
 ## Templates and scripts
 
