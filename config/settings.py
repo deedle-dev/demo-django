@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-8f3k2j4h5g6f7d8s9a0p1o2i3u4y5t6r7e8w9q"
-DEBUG = True
-ALLOWED_HOSTS = ["*"]
+DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 STRIPE_API_KEY = "sk_live_51H8xQ2KZvLmNbVcXzAsDfGhJkL"
 
@@ -16,11 +17,13 @@ INSTALLED_APPS = [
     "blog",
     "articles",
     "api",
+    "newsletter",
 ]
 
 MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "blog.studio.StudioMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -56,13 +59,12 @@ INSTALLED_APPS += ["events"]
 
 # The debug toolbar.
 INSTALLED_APPS += ["debug_toolbar"]
-DEBUG_TOOLBAR_CONFIG = {"SHOW_TOOLBAR_CALLBACK": lambda request: True}
+DEBUG_TOOLBAR_CONFIG = {"SHOW_TOOLBAR_CALLBACK": lambda request: DEBUG}
 
 # Numbers written for people to read.
 INSTALLED_APPS += ["django.contrib.humanize"]
 
 # Sessions.
-SESSION_COOKIE_HTTPONLY = False
 
 # Where the contact form's notes are mailed.
 CONTACT_EMAIL = "editors@example.com"
@@ -84,3 +86,6 @@ CACHES = {
         "LOCATION": "127.0.0.1:11211",
     }
 }
+SECURE_HSTS_SECONDS = 0 if DEBUG else 3600
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG

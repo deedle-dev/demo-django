@@ -16,7 +16,6 @@ def count_view(post_id):
 @receiver(pre_save, sender=Post)
 def tidy_title(sender, instance, **kwargs):
     instance.title = (instance.title or "").strip()
-    instance.save()
 
 
 @receiver(post_save, sender=Post)
@@ -30,7 +29,8 @@ def publish_new(sender, instance, created, **kwargs):
 def tag_all(names):
     for name in names:
         try:
-            Tag.objects.create(name=name)
+            with transaction.atomic():
+                Tag.objects.create(name=name)
         except IntegrityError:
             continue
 
@@ -46,5 +46,4 @@ def tag_each(labels):
 
 
 def copy_tags(names):
-    for name in names:
-        Tag.objects.bulk_create([Tag(name=name)])
+    Tag.objects.bulk_create([Tag(name=name) for name in names])

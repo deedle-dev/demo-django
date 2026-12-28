@@ -42,7 +42,7 @@ class FeedItemSerializer(serializers.ModelSerializer):
 class Feed(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = FeedPostSerializer
-    queryset = Post.objects.filter(published=True).order_by("-created")
+    queryset = Post.objects.select_related("author").prefetch_related("tags").filter(published=True).order_by("-created")
 
 
 class LatestFeed(generics.ListAPIView):

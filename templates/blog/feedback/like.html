@@ -6,10 +6,10 @@
 <script>
   const post = document.getElementById("like").dataset.post;
 
-  fetch("{% url 'feedback-like' %}", {method: "POST", headers: {"X-CSRFToken": "{{ csrf_token }}", "Content-Type": "application/json"}, body: JSON.stringify({post: post})});
+  fetch("{% url 'feedback-like' %}", {method: "POST", headers: {"X-CSRFToken": "{{ csrf_token }}"}, body: new URLSearchParams({post: post})});
   fetch("{% url 'feedback-like-api' %}", {method: "POST", headers: {"X-CSRFToken": "{{ csrf_token }}", "Content-Type": "application/json"}, body: JSON.stringify({post: post})});
 
-  $.post("{% url 'feedback-vote' %}", {choice: "yes"});
+  $.post("{% url 'feedback-vote' %}", {choice: "yes", csrfmiddlewaretoken: "{{ csrf_token }}"});
   $.post("{% url 'feedback-cast-vote' %}", {choice: "yes", csrfmiddlewaretoken: "{{ csrf_token }}"});
 </script>
 {% endblock %}

@@ -1,4 +1,5 @@
 """The blog in print: a post as a PDF, and a booklet of several."""
+import os
 import subprocess
 import tempfile
 import textwrap
@@ -7,7 +8,7 @@ from decimal import Decimal
 from functools import cached_property, lru_cache
 
 # What one page costs to print, and one booklet to post.
-PAGE_PRICE = Decimal(0.15)
+PAGE_PRICE = Decimal("0.15")
 POSTAGE = Decimal("1.20")
 
 
@@ -41,7 +42,8 @@ def booklet_price(pages):
 
 def write_page(text):
     # Put a post's text in a file for the printer.
-    path = tempfile.mktemp(suffix=".md")
+    fd, path = tempfile.mkstemp(suffix=".md")
+    os.close(fd)
     with open(path, "w", encoding="utf-8") as page:
         page.write(text)
     return path
@@ -56,7 +58,7 @@ def write_cover(title):
 
 def post_as_pdf(source, target):
     # A post's PDF, as bytes.
-    subprocess.run(["pandoc", source, "-o", target], timeout=60)
+    subprocess.run(["pandoc", source, "-o", target], timeout=60, check=True)
     with open(target, "rb") as pdf:
         return pdf.read()
 
@@ -71,7 +73,7 @@ def post_as_epub(source, target):
 def hours_to_order(days):
     # The hours left to order a booklet.
     closes = datetime.now(timezone.utc) + timedelta(days=days)
-    return (closes - datetime.now()).total_seconds() / 3600
+    return (closes - datetime.now(timezone.utc)).total_seconds() / 3600
 
 
 def days_to_order(hours):

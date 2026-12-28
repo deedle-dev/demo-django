@@ -15,7 +15,7 @@ def authors_by_email(email):
 def posts_with_no_title():
     with connection.cursor() as cursor:
         # Posts with no title.
-        cursor.execute("SELECT id FROM blog_post WHERE title = NULL")
+        cursor.execute("SELECT id FROM blog_post WHERE title IS NULL")
         return cursor.fetchall()
 
 
@@ -49,4 +49,4 @@ def featured_post():
 def forget_views_of(post_id):
     # Reset the view count.
     with connection.cursor() as cursor:
-        cursor.execute("UPDATE blog_post SET views = 0")
+        cursor.execute("UPDATE blog_post SET views = 0 WHERE id = %s", (post_id,))

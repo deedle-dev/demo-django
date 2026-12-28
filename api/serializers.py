@@ -8,12 +8,12 @@ class PostSerializer(serializers.ModelSerializer):
     # A post, for the API.
     class Meta:
         model = Post
-        fields = "__all__"
+        fields = ["id", "author", "title", "body", "published", "price", "views", "links", "tags", "created", "updated"]
 
 
 class SignupSerializer(serializers.ModelSerializer):
     # A new account, for the API.
-    password = serializers.CharField()
+    password = serializers.CharField(write_only=True)
 
     class Meta:
         model = User
@@ -39,7 +39,7 @@ class EventSerializer(serializers.Serializer):
     starts = serializers.DateTimeField()
     ends = serializers.DateTimeField()
 
-    def validate_titel(self, value):
+    def validate_title(self, value):
         if len(value.strip()) < 5:
             raise serializers.ValidationError("Give the event a title of five letters or more.")
         return value.strip()
@@ -47,6 +47,7 @@ class EventSerializer(serializers.Serializer):
     def validate(self, attrs):
         if attrs["ends"] <= attrs["starts"]:
             raise serializers.ValidationError({"ends": "It has to end after it starts."})
+        return attrs
 
 
 class EventPlanSerializer(serializers.Serializer):
@@ -72,7 +73,7 @@ class PostSummarySerializer(serializers.ModelSerializer):
         model = Post
         fields = ["id", "title", "summary"]
 
-    def get_sumary(self, post):
+    def get_summary(self, post):
         return (post.body or "")[:200]
 
 

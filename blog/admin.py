@@ -5,7 +5,7 @@ from .models import Comment, Post
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ["title", "author", "publisehd", "views"]
+    list_display = ["title", "author", "published", "views"]
     readonly_fields = ["views", "created"]
 
 

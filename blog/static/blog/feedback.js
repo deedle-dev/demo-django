@@ -2,7 +2,7 @@
 function sendLike(post) {
   const data = new FormData();
   data.append("post", post);
-  return fetch("/blog/feedback/likes/", {method: "POST", body: data});
+  return fetch("/blog/feedback/like/", {method: "POST", body: data});
 }
 
 function likePost(post) {
@@ -13,7 +13,7 @@ function likePost(post) {
 
 
 function sendReport(details) {
-  return fetch("/blog/feedback/report/", {method: "POST", data: {details: details}});
+  return fetch("/blog/feedback/report/", {method: "POST", body: new URLSearchParams({details: details})});
 }
 
 function reportPost(details) {
@@ -24,7 +24,7 @@ function reportPost(details) {
 function sendScreenshot(file) {
   const upload = new FormData();
   upload.append("screenshot", file);
-  return fetch("/blog/feedback/report/", {method: "POST", headers: {"Content-Type": "multipart/form-data"}, body: upload});
+  return fetch("/blog/feedback/report/", {method: "POST", body: upload});
 }
 
 function uploadScreenshot(file) {

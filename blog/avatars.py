@@ -14,10 +14,10 @@ def upload_avatar(request):
 
     # Save the avatar the member sent, in
     # the avatars folder.
-    upload = request.FILES["avatar"]
+    upload = request.FILES.get("avatar")
     folder = os.path.join(AVATARS, str(request.user.id))
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, upload.name), "wb") as saved:
+    with open(os.path.join(folder, os.path.basename(upload.name)), "wb") as saved:
         for chunk in upload.chunks():
             saved.write(chunk)
     return JsonResponse({"ok": True})

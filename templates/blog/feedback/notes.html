@@ -22,7 +22,7 @@
   fetch("{% url 'feedback-note-count' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
   fetch("{% url 'feedback-note-count-json' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
 
-  fetch("{% url 'feedback-note-count-json' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.cuont; });
+  fetch("{% url 'feedback-note-count-json' %}").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
 </script>
 
 <!-- Edit a note. -->

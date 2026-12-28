@@ -14,7 +14,7 @@ confirm_links = TimestampSigner(salt="confirm-email")
 def signup(request):
 
     # Make the account.
-    user = User.objects.create(username=request.POST.get("username", ""), password=request.POST.get("password", ""))
+    user = User.objects.create_user(username=request.POST.get("username", ""), password=request.POST.get("password", ""))
     return JsonResponse({"id": user.id})
 
 
