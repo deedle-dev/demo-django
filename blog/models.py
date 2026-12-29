@@ -63,3 +63,12 @@ class Purchase(models.Model):
 
     def __str__(self):
         return f"Purchase {self.pk}"
+
+
+class InboxNotice(models.Model):
+    """A line the site leaves above the editors' inbox."""
+
+    text = models.TextField()
+
+    def __str__(self):
+        return self.text

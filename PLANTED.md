@@ -76,6 +76,7 @@ its models in a `models/` package whose `__init__.py` is empty. A view imports
 | `blog/editing.py` | `post_print` takes `post_id` where the address gives `pk` | STR013 |
 | `blog/embeds.py` | `embed` drops the site's Content-Security-Policy for its page | SEC050 |
 | `blog/signatures.py` | `signature_preview` marks the visitor's text safe after `clean`, which only tidies its spaces | SEC025 |
+| the inbox page | The body of each note is written out with `\|safe`. `contact`, open to anyone, keeps it as it came, so a script in it runs for the editor who reads it. The notice above it is written out so too, and is no mistake, as only `answer_all` writes it, with text of its own | SEC039 |
 | `blog/bios.py` | `bio_preview` marks safe what `bleach.clean` gave. The scan has none of bleach's code, so whether that is safe is not known, and the finding is a guess that says so | SEC025 |
 | `blog/moderation.py` | `take_down` deletes a post behind `user_passes_test(lambda user: True)`, a test every visitor passes | SEC031 |
 | `blog/moderation.py` | `take_down_all` deletes every post. `transaction.non_atomic_requests` only marks the view, and no login is asked | SEC031 |

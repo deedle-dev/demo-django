@@ -1,6 +1,6 @@
 from django.urls import path, register_converter
 
-from . import accounts, attachments, avatars, bios, contact, downloads, editing, embeds, feedback, firstrun, gates, listings, members, moderation, profiles, purchases, searches, signatures, storefront, views, words, writing
+from . import accounts, attachments, avatars, bios, contact, downloads, editing, embeds, feedback, firstrun, gates, inbox, listings, members, moderation, profiles, purchases, searches, signatures, storefront, views, words, writing
 from .converters import AttachmentConverter, ShortNameConverter
 
 register_converter(AttachmentConverter, "saved-attachment")
@@ -126,4 +126,6 @@ urlpatterns = [
     path("words/count/", words.count_words, name="count-words"),
     path("profile/update/", profiles.update_profile, name="update-profile"),
     path("profile/save/", profiles.save_profile, name="save-profile"),
+    path("inbox/", inbox.inbox_page, name="inbox-page"),
+    path("inbox/answered/", inbox.answer_all, name="answer-all"),
 ]
