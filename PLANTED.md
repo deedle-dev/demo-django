@@ -38,7 +38,9 @@ Every mistake below is in `blog/models.py`, on the blog's own fields.
 | `Post.updated` | Both `auto_now` and `auto_now_add` | MOD004 |
 | `Comment.author` | `SET_NULL` on a field that can't be null | MOD011 |
 | `Post.created` | `datetime.now()` has no time zone, and the settings turn time zones on | QRY026 |
-| `Attachment.file` | A file field that takes any type and any size | MOD012 |
+
+`Attachment.file` has no validators of its own, but the form that takes it,
+`AttachmentForm`, checks its size and its kind, so it is not a mistake.
 
 `Post` has no `__str__` and `Tag` does (MOD001). `blog` has an empty
 `migrations` folder and `articles` has none (MOD021, MOD020). `articles` keeps
